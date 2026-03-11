@@ -12,6 +12,7 @@
     "@astrojs/check": "^0.9.6",
     "@fontsource-variable/montserrat": "^5.2.8",
     "astro": "^5.17.1",
+    "swiper": "^12.1.2",
     "typescript": "^5.9.3"
   }
 }

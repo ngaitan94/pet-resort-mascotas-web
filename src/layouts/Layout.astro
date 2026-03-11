@@ -34,17 +34,8 @@ const {title = "BoillerPlate Astro 2026", description} = Astro.props;
 		<title>{title}</title>
 	</head>
 	<body>
-		<Loader />
-
 		<Header />
 		<slot />
-		<Footer />
-		<Copyright />
-
-		<ToastNotification />
-		<ModalBox />
-		<Socialbar />
-		<WhatsappButton />
 
 		<script>
             import '@/js/scripts.js';
@@ -55,7 +46,7 @@ const {title = "BoillerPlate Astro 2026", description} = Astro.props;
 <style is:global>
     :root {
 		/* Colores principales */
-		--color-primary: #ad0000;
+		--color-primary: #23284c;
 		--color-primary-dark: #7c0101;
 		--color-primary-light: #d40000;
 		--color-secondary: #1a1a1a;

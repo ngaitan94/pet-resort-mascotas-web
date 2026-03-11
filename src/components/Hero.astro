@@ -1,0 +1,166 @@
+---
+import Button from '@/components/Button.astro';
+---
+
+<section class="hero">
+    <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <img src="/assets/images/slide_01.png" alt="Hero Background 1">
+            </div>
+            <div class="swiper-slide">
+                <img src="/assets/images/slide_02.png" alt="Hero Background 2">
+            </div>
+            <div class="swiper-slide">
+                <img src="/assets/images/slide_03.png" alt="Hero Background 3">
+            </div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <div class="content">
+        <div class="bg-overlay">
+            <img src="/assets/images/deco_hero.jpg" alt="Hero Background Overlay">
+        </div>
+
+        <span class="topline">
+            Viaja tranquilo
+        </span>
+
+        <h1 class="title">
+            El tambien estará de <span>vacaciones</span>
+        </h1>
+
+        <p class="description">
+            Resort premium con cuidado profesional, juegos y espacios diseñados para su bienestar.
+        </p>
+
+        <Button href="#" variant="secondary">
+            Contacto
+        </Button>
+    </div>
+</section>
+
+<style>
+    .hero {
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .hero .hero-swiper {
+        width: 100%;
+        height: 60vh;
+    }
+
+    .hero .swiper-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hero :global(.swiper-pagination-bullet) {
+        background-color: var(--color-light);
+        opacity: 0.5;
+    }
+
+    .hero :global(.swiper-pagination-bullet-active) {
+        background-color: var(--color-primary);
+        opacity: 1;
+    }
+
+    .hero .content {
+        width: 100%;
+        height: 40vh;
+        background-color: var(--color-background);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 1rem;
+        position: relative;
+        z-index: var(--base-layer);
+    }
+
+    .hero .content .bg-overlay {
+        width: 100%;
+        height: 100%;
+
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: var(--bg-layer);
+
+        filter: grayscale(100%);
+        opacity: 0.05;
+    }
+
+    .hero .content .bg-overlay img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hero .content .topline {
+        font-size: .6rem;
+        text-transform: uppercase;
+        background-color: var(--color-light-grey);
+        font-weight: 600;
+        padding: .2rem .8rem;
+        border-radius: 3rem;
+        color: var(--color-dark);
+        text-align: center;
+        margin-bottom: .5rem;
+    }
+
+    .hero .content .title {
+        font-size: 2.5rem;
+        line-height: 1;
+        font-weight: 400;
+        color: var(--color-primary);
+        text-align: center;
+        margin-bottom: 1rem;
+        font-family: 'Fruity Sugar';
+    }
+
+    .hero .content .title span {
+        font-weight: 800;
+    }
+
+    .hero .content .description {
+        font-size: .8rem;
+        font-weight: 400;
+        color: var(--color-text);
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+</style>
+
+<style is:global>
+    @import 'swiper/css';
+    @import 'swiper/css/pagination';
+    @import 'swiper/css/effect-fade';
+</style>
+
+<script>
+    import Swiper from 'swiper';
+    import { Autoplay, Pagination, EffectFade } from 'swiper/modules';
+
+    new Swiper('.hero-swiper', {
+        modules: [Autoplay, Pagination, EffectFade],
+        effect: 'fade',
+        fadeEffect: {
+            crossFade: true
+        },
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        loop: true,
+        speed: 1000,
+    });
+</script>

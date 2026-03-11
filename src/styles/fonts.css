@@ -1,0 +1,8 @@
+@font-face {
+    font-family: 'Fruity Sugar';
+    src: url('/fonts/FruitySugar.woff2') format('woff2'),
+        url('/fonts/FruitySugar.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
